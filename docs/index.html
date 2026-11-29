@@ -57,11 +57,14 @@
   /* ---------- Шапка ---------- */
   header {
     position: sticky; top: 0; z-index: 50;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 0; border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     background: rgba(24,24,27,.82);
     -webkit-backdrop-filter: blur(12px) saturate(1.2);
     backdrop-filter: blur(12px) saturate(1.2);
+  }
+  .header-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
   }
   .brand { display: flex; align-items: center; gap: 11px; }
   .logo-img {
@@ -73,6 +76,9 @@
   .nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .nav a { color: var(--text-2); text-decoration: none; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; transition: color .16s, background .16s; }
   .nav a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+  .nav a.star-btn { color: var(--text); }
+  .nav a.btn-sm { color: #fff; }
+  .nav a.btn-sm:hover { color: #fff; }
   .nav .nav-links { display: contents; }
   @media (max-width: 1080px) {
     .nav .nav-links .ver-badge { display: none; }
@@ -130,8 +136,11 @@
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     text-decoration: none; font-weight: 600; font-size: 14.5px;
-    padding: 12px 22px; border-radius: 11px; transition: transform .16s, filter .16s, box-shadow .16s, background .16s;
+    padding: 12px 22px; border-radius: 11px; border: 0;
+    font-family: inherit; cursor: pointer;
+    transition: transform .16s, filter .16s, box-shadow .16s, background .16s;
   }
+  .btn:focus-visible { outline: 2px solid rgba(96,165,250,.7); outline-offset: 2px; }
   .btn svg { width: 17px; height: 17px; }
   .btn-primary {
     color: #fff;
@@ -189,6 +198,14 @@
   .demo-cat.off { opacity: .45; }
   .demo-actions { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
   .demo-actions .btn { padding: 10px 18px; font-size: 13px; }
+  #demoScan { min-width: 132px; justify-content: center; }
+  #demoScan:disabled {
+    cursor: default; transform: none; filter: none;
+    background: rgba(52,211,153,.12); color: #6ee7b7;
+    border: 1px solid rgba(52,211,153,.35);
+    box-shadow: none;
+  }
+  #demoScan:disabled::before { content: "✓"; font-weight: 700; }
   .demo-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 10px; }
   .demo-bar .fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3b82f6, #6366f1); transition: width .06s linear; }
   .demo-bar .fill.ok { background: linear-gradient(90deg, #34d399, #10b981); }
@@ -217,7 +234,7 @@
   }
   .chip svg { width: 14px; height: 14px; color: var(--accent); }
   .chip.top { top: -18px; right: -10px; }
-  .chip.bottom { bottom: -46px; left: -14px; animation-delay: 2.4s; }
+  .chip.bottom { bottom: -16px; left: 12px; animation-delay: 2.4s; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
   /* ---------- Сравнение ---------- */
@@ -381,7 +398,7 @@
   .feature > *, .step > *, .download > * { position: relative; z-index: 2; }
   .demo { position: relative; }
   .demo > * { position: relative; z-index: 2; }
-  .demo-wrap { padding-bottom: 34px; }
+  .demo-wrap { padding-bottom: 24px; }
 
   /* Футер */
   footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 30px 0 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -407,10 +424,9 @@
 </head>
 <body>
 
-<div class="wrap">
-
   <!-- Шапка -->
   <header>
+    <div class="wrap header-row">
     <div class="brand">
       <img class="logo-img" src="logo-64.png" alt="GigaCleaner" width="34" height="34">
       <div class="brand-name">GigaCleaner</div>
@@ -421,19 +437,22 @@
         <a href="#how" data-ru="Как работает" data-en="How it works">Как работает</a>
         <a href="#gallery" data-ru="Галерея" data-en="Gallery">Галерея</a>
         <a href="#faq" data-ru="FAQ" data-en="FAQ">FAQ</a>
-        <span class="ver-badge">V1.1.6 · Windows 10 / 11</span>
+        <span class="ver-badge">V1.1.7 · Windows 10 / 11</span>
       </span>
       <a class="star-btn" id="starBtn" href="https://github.com/TIZZ13/GigaCleaner" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
         <span data-ru="Звёзд на GitHub" data-en="stars on GitHub">Звёзд на GitHub</span> <b id="starCount" data-num="1">1</b>
       </a>
-      <a class="btn-sm" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.6/GigaCleaner-Setup-1.1.6.exe" download>
+      <a class="btn-sm" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.7/GigaCleaner-Setup-1.1.7.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span data-ru="Скачать" data-en="Download">Скачать</span>
       </a>
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
     </nav>
+    </div>
   </header>
+
+<div class="wrap">
 
   <!-- Hero -->
   <section class="hero">
@@ -443,7 +462,7 @@
       <p class="lead" data-ru="GigaCleaner находит и убирает временные файлы, кэши и устаревшие записи реестра — и делает это по белому списку путей. Документы, настройки и профиль не затрагиваются." data-en="GigaCleaner finds and removes temp files, caches and stale registry entries — and does it using a strict whitelist of paths. Documents, settings and your profile are never touched.">GigaCleaner находит и убирает временные файлы, кэши и устаревшие записи реестра —
         и делает это по белому списку путей. Документы, настройки и профиль не затрагиваются.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.6/GigaCleaner-Setup-1.1.6.exe" download>
+        <a class="btn btn-primary" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.7/GigaCleaner-Setup-1.1.7.exe" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-ru="Скачать GigaCleaner" data-en="Download GigaCleaner">Скачать GigaCleaner</span>
         </a>
@@ -496,7 +515,7 @@
             <button class="btn btn-primary" id="demoScan" data-ru="Сканировать" data-en="Scan">Сканировать</button>
             <button class="btn btn-ghost" id="demoClean" style="height: 0; padding: 0; border: 0; overflow: hidden;" data-ru="Очистить в 1 клик" data-en="Clean now">Очистить в 1 клик</button>
           </div>
-          <div class="demo-bar"><div class="fill" id="demoFill"></div></div>
+          <div class="demo-bar" id="demoBar" hidden><div class="fill" id="demoFill"></div></div>
           <div class="demo-status" id="demoStatus"></div>
           <div class="demo-total" id="demoTotalWrap">
             <span data-ru="К уборке в системе" data-en="Cleanup available">К уборке в системе</span>
@@ -631,7 +650,7 @@
         <div class="sec-kicker" data-ru="Галерея" data-en="Gallery">Галерея</div>
         <div class="sec-title" data-ru="Как выглядит приложение" data-en="What the app looks like">Как выглядит приложение</div>
       </div>
-      <div class="sec-note" data-ru="Скриншоты из текущей версии 1.1.6" data-en="Screenshots from the current 1.1.6 build">Скриншоты из текущей версии 1.1.6</div>
+      <div class="sec-note" data-ru="Скриншоты из текущей версии 1.1.7" data-en="Screenshots from the current 1.1.7 build">Скриншоты из текущей версии 1.1.7</div>
     </div>
     <div class="gallery">
       <figure class="gal-item reveal">
@@ -643,8 +662,8 @@
         <figcaption class="gal-cap"><b data-ru="Очистка" data-en="Cleaner">Очистка</b><span data-ru="Категории и размеры до удаления" data-en="Categories and sizes before removal">Категории и размеры до удаления</span></figcaption>
       </figure>
       <figure class="gal-item reveal">
-        <img src="scan-result.png" alt="GigaCleaner: результат сканирования" loading="lazy">
-        <figcaption class="gal-cap"><b data-ru="Результат скана" data-en="Scan result">Результат скана</b><span data-ru="Строки отчёта: очищено, пропущено, ошибки" data-en="Report lines: cleaned, skipped, failed">Строки отчёта: очищено, пропущено, ошибки</span></figcaption>
+        <img src="screen-automation.png" alt="GigaCleaner: автоматизация" loading="lazy">
+        <figcaption class="gal-cap"><b data-ru="Автоматизация" data-en="Automation">Автоматизация</b><span data-ru="Расписание фоновой очистки и уведомления" data-en="Background cleanup schedule and notifications">Расписание фоновой очистки и уведомления</span></figcaption>
       </figure>
       <figure class="gal-item reveal">
         <img src="screen-optimizer.png" alt="GigaCleaner: оптимизация и автозагрузка" loading="lazy">
@@ -761,7 +780,7 @@
   <!-- Скачать -->
   <div class="download reveal">
     <div>
-      <h2 data-ru="Скачать GigaCleaner 1.1.6" data-en="Download GigaCleaner 1.1.6">Скачать GigaCleaner 1.1.6</h2>
+      <h2 data-ru="Скачать GigaCleaner 1.1.7" data-en="Download GigaCleaner 1.1.7">Скачать GigaCleaner 1.1.7</h2>
       <p data-ru="Установка занимает пару минут. После неё приложение запустится само." data-en="Installation takes a couple of minutes. The app starts itself afterwards.">Установка занимает пару минут. После неё приложение запустится само.</p>
       <div class="dl-meta">
         <span>Windows 10 1809+ / 11</span>
@@ -769,7 +788,7 @@
         <span>90 МБ</span>
         <span data-ru="Русский язык" data-en="Russian UI">Русский язык</span>
       </div>
-      <a class="btn btn-primary" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.6/GigaCleaner-Setup-1.1.6.exe" download>
+      <a class="btn btn-primary" href="https://github.com/TIZZ13/GigaCleaner/releases/download/v1.1.7/GigaCleaner-Setup-1.1.7.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span data-ru="Скачать установщик" data-en="Download installer">Скачать установщик</span>
       </a>
@@ -841,6 +860,7 @@
     var cats = Array.prototype.slice.call(document.querySelectorAll('#demoCats .demo-cat'));
     var totalEl = document.getElementById('demoTotal');
     var fillEl = document.getElementById('demoFill');
+    var barEl = document.getElementById('demoBar');
     var statusEl = document.getElementById('demoStatus');
     var scanBtn = document.getElementById('demoScan');
     var cleanBtn = document.getElementById('demoClean');
@@ -894,7 +914,7 @@
       statusEl.className = 'demo-status' + (next === 'cleaned' || next === 'freed' ? ' ok' : next === 'scanning' ? ' hot' : '');
       if (next === 'scanning') {
         cats.forEach(function (c) { c.classList.add('off'); });
-      } else if (next === 'idle') {
+      } else if (next === 'idle' || next === 'found') {
         cats.forEach(function (c) { c.classList.remove('off'); });
       }
       renderSizes();
@@ -906,6 +926,8 @@
       freed = total;
       setState('scanning');
       setStatus('scanning');
+      barEl.hidden = false;
+      fillEl.style.width = '0';
       scanBtn.setAttribute('data-was', scanBtn.getAttribute('data-ru'));
       scanBtn.textContent = lang() === 'ru' ? 'Сканируем…' : 'Scanning…';
       scanBtn.disabled = true;
@@ -943,6 +965,7 @@
       setState('idle');
       statusEl.textContent = '';
       fillEl.classList.remove('ok'); fillEl.style.width = '0';
+      barEl.hidden = true;
       cleanBtn.style.height = '0'; cleanBtn.style.padding = '0'; cleanBtn.style.border = '0'; cleanBtn.style.overflow = 'hidden';
       cleanBtn.disabled = false;
       scanBtn.disabled = false;
